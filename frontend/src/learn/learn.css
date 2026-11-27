@@ -1,0 +1,111 @@
+/* Learn page: uses the same dark palette as the dashboard (index.css). */
+a.nav-entry { text-decoration: none; cursor: pointer; }
+a.nav-entry:not(.nav-entry-active):hover { background: #19353a; border-color: #2c4a4a; }
+
+.learn { display: grid; gap: 14px; }
+
+.learn-progress {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  padding: 14px 16px; background: #152426; border: 1px solid #2a3c3c; border-radius: 7px;
+}
+.learn-progress-body { flex: 1; min-width: 220px; }
+.learn-progress-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.learn-progress-row strong { color: #e5eee9; font-weight: 650; }
+.learn-progress-row span { color: #91a19a; font-variant-numeric: tabular-nums; }
+.learn-bar { height: 6px; margin-top: 8px; overflow: hidden; background: #2a3938; border-radius: 6px; }
+.learn-bar > span { display: block; height: 100%; background: #73b78a; border-radius: inherit; transition: width .3s ease; }
+
+.learn-btn {
+  padding: 9px 13px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 680;
+  color: #10251d; background: #93c9a5;
+}
+.learn-btn:hover { background: #a8d7b6; }
+.learn-btn-amber { color: #2b1f08; background: #e4aa59; }
+.learn-btn-amber:hover { background: #efbe76; }
+.learn-btn-ghost { color: #d0ddd5; background: transparent; border: 1px solid #3a4e4b; }
+.learn-btn-ghost:hover { background: #1e3133; }
+
+.learn-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.learn-panel { min-width: 0; padding: 16px 18px; background: #152426; border: 1px solid #2a3c3c; border-radius: 7px; }
+.learn-map-panel { position: sticky; top: 14px; padding: 12px; }
+.learn-hint { margin: 0 4px 6px; color: #91a19a; font-size: 11px; }
+
+/* mind map (SVG) */
+.mm { width: 100%; height: auto; user-select: none; }
+.mm-link { fill: none; stroke: #2f4544; stroke-width: 1.2; }
+.mm-link-on { stroke: #6eb28a; stroke-width: 2; }
+.mm-node { cursor: pointer; }
+.mm-root rect { fill: #2f6a52; stroke: #6eb28a; stroke-width: 1.5; }
+.mm-root text { fill: #f1f7f3; font-size: 15px; font-weight: 700; }
+.mm-box { fill: #1b2b2c; stroke: #344645; stroke-width: 1; transition: stroke .15s; }
+.mm-node:hover .mm-box { stroke: #6eb28a; }
+.mm-box-on { fill: #1d3b33; stroke: #6eb28a; stroke-width: 2; }
+.mm-box-done { fill: #19302a; stroke: #3d6b52; }
+.mm-box-sel { fill: #6eb28a; stroke: #a7d4b8; stroke-width: 2; }
+.mm-title { fill: #e3ece7; font-size: 15px; font-weight: 650; }
+.mm-sub { fill: #91a19a; font-size: 12.5px; }
+.mm-count { fill: #91a19a; font-size: 12.5px; font-weight: 650; }
+.mm-count-full { fill: #88c69e; }
+.mm-meter { fill: #73b78a; }
+.mm-topic { fill: #dce8e2; font-size: 15px; }
+.mm-topic-sel { fill: #0f2a20; font-weight: 700; }
+.mm-stars { fill: #e4aa59; font-size: 12.5px; }
+.mm-stars-sel { fill: #0f2a20; }
+
+/* topic panel */
+.topic { display: grid; gap: 14px; color: #d0ddd5; }
+.topic-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; }
+.topic-chip { padding: 3px 9px; color: #a4d1b4; background: #1a3027; border: 1px solid #31533f; border-radius: 20px; }
+.topic-stars { color: #e4aa59; letter-spacing: 1px; }
+.topic-stars i { color: #3a4b48; font-style: normal; }
+.topic-meta-note { color: #84958e; }
+.topic h2 { margin: 0; color: #e5eee9; font-size: 21px; font-weight: 650; letter-spacing: -.02em; }
+.topic-explain p { margin: 0 0 9px; font-size: 14px; line-height: 1.65; }
+.topic-formula {
+  display: grid; gap: 4px; padding: 12px 14px; color: #c8e6d3; background: #0c1719;
+  border: 1px solid #2a3c3c; border-radius: 6px; font-family: var(--font-mono); font-size: 13px;
+}
+.topic-box { padding: 11px 13px; border-radius: 6px; font-size: 13px; line-height: 1.55; }
+.topic-box-label { margin-bottom: 4px; font-size: 9px; font-weight: 760; letter-spacing: .14em; }
+.topic-project { color: #d0ddd5; background: #17302a; border-left: 3px solid #6eb28a; }
+.topic-project .topic-box-label { color: #88c69e; }
+.topic-viva { color: #e9dcc0; background: #2c271c; border: 1px solid #55492d; }
+.topic-viva .topic-box-label { color: #e4aa59; }
+.topic-viva-q { margin: 0; color: #f1e6cc; font-size: 14px; font-weight: 620; }
+.topic-viva-a { margin: 8px 0 0; color: #d9cfb6; }
+.topic-reveal { margin-top: 8px; padding: 0; color: #e4aa59; background: none; border: 0; font-size: 12.5px; font-weight: 680; }
+.topic-reveal:hover { text-decoration: underline; }
+.topic-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 13px; border-top: 1px solid #2a3c3c;
+}
+.topic-check { display: flex; align-items: center; gap: 8px; color: #dce8e2; font-size: 13px; font-weight: 600; cursor: pointer; }
+.topic-check input { width: 16px; height: 16px; accent-color: #6eb28a; }
+.topic-nav { display: flex; gap: 8px; }
+
+/* demos */
+.demo { display: grid; gap: 10px; padding: 12px 13px; background: #111f21; border: 1px solid #2c403e; border-radius: 6px; }
+.demo-title { color: #9caddc; font-size: 9px; font-weight: 760; letter-spacing: .14em; }
+.demo-hint { margin-top: 3px; color: #91a19a; font-size: 11.5px; line-height: 1.45; }
+.demo-slider { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #a6b4ad; }
+.demo-slider > span:first-child { width: 150px; flex-shrink: 0; }
+.demo-slider input { flex: 1; accent-color: #6eb28a; }
+.demo-slider b { width: 72px; text-align: right; color: #e3ece7; font-family: var(--font-mono); font-weight: 500; }
+.demo-readout { display: flex; flex-wrap: wrap; gap: 6px; }
+.demo-pill { padding: 4px 9px; border-radius: 5px; font-size: 11.5px; color: #c9d6cf; background: #1e2f30; }
+.demo-pill b { font-family: var(--font-mono); font-weight: 600; }
+.demo-pill-good { color: #a5d6b3; background: #20372d; }
+.demo-pill-bad { color: #efaaa1; background: #402a27; }
+.demo-note { margin: 0; color: #a1b0a9; font-size: 11.5px; line-height: 1.5; }
+
+@media (max-width: 1100px) {
+  .learn-grid { grid-template-columns: minmax(0, 1fr); }
+  .learn-map-panel { position: static; }
+}
+
+/* keep the Monitor / Learn switch reachable when the rail collapses */
+@media (max-width: 900px) {
+  .control-rail .rail-navigation { display: flex; grid-column: 1 / -1; gap: 8px; margin: 0; }
+  .rail-navigation .rail-label { display: none; }
+  .rail-navigation .nav-entry { flex: 1; margin-top: 0; }
+}

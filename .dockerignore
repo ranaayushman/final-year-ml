@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.venv*
+**/venv
+**/.git
+**/.env
+**/.env.*
+ai/data
+data
+**/.DS_Store
