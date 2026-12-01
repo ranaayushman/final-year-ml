@@ -42,6 +42,7 @@ class Prediction(BaseModel):
     windows_analysed: int
     cracked_blade: int | None = None
     crack_location: str | None = None
+    features: dict[str, float] | None = None   # extracted features, averaged over windows
 
 
 class PredictResponse(BaseModel):

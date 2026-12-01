@@ -4,9 +4,9 @@ import {
 } from 'recharts'
 import type { DemoKey } from './content'
 
-const AXIS = { fontSize: 11, fill: '#91a19a' }
-const GRID = '#2a3c3c'
-const TIP = { contentStyle: { background: '#152426', border: '1px solid #2a3c3c', fontSize: 12 }, labelStyle: { color: '#dce8e2' } }
+const AXIS = { fontSize: 11, fill: '#9b9997' }
+const GRID = '#353331'
+const TIP = { contentStyle: { background: '#201e1b', border: '1px solid #353331', fontSize: 12 }, labelStyle: { color: '#e4e2e0' } }
 
 // Small deterministic random generator, so a demo looks the same every time.
 function rng(seed: number) {
@@ -82,8 +82,8 @@ function AliasingDemo() {
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
           <XAxis dataKey="t" type="number" domain={[0, 20]} tick={AXIS} tickFormatter={(v: number) => `${v} ms`} allowDuplicatedCategory={false} />
           <YAxis domain={[-1.2, 1.2]} tick={AXIS} />
-          <Line data={dense} dataKey="v" dot={false} stroke="#5d7470" strokeWidth={1} isAnimationActive={false} />
-          <Line data={samples} dataKey="s" stroke="#59c19e" strokeWidth={2} dot={{ r: 3, fill: '#59c19e' }} isAnimationActive={false} />
+          <Line data={dense} dataKey="v" dot={false} stroke="#6b6966" strokeWidth={1} isAnimationActive={false} />
+          <Line data={samples} dataKey="s" stroke="#ff6b1a" strokeWidth={2} dot={{ r: 3, fill: '#ff6b1a' }} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
       <Readout items={[
@@ -141,7 +141,7 @@ function ResolutionDemo() {
           <YAxis tick={AXIS} />
           <Tooltip {...TIP} formatter={(v) => Number(v).toFixed(3)} labelFormatter={(f) => `${f} Hz`} />
           {[4, 12, 50].map((f) => <ReferenceLine key={f} x={f} stroke="#e0786c" strokeDasharray="3 3" />)}
-          <Line dataKey="a" stroke="#59c19e" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} />
+          <Line dataKey="a" stroke="#ff6b1a" strokeWidth={1.5} dot={{ r: 2 }} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
       <Readout items={[
@@ -184,9 +184,9 @@ function FeaturesDemo() {
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
           <XAxis dataKey="i" tick={AXIS} />
           <YAxis tick={AXIS} domain={[-14, 14]} />
-          <ReferenceLine y={rms} stroke="#e4aa59" strokeDasharray="4 4" />
-          <ReferenceLine y={-rms} stroke="#e4aa59" strokeDasharray="4 4" />
-          <Line dataKey="v" dot={false} stroke="#9caddc" strokeWidth={1} isAnimationActive={false} />
+          <ReferenceLine y={rms} stroke="#ff6b1a" strokeDasharray="4 4" />
+          <ReferenceLine y={-rms} stroke="#ff6b1a" strokeDasharray="4 4" />
+          <Line dataKey="v" dot={false} stroke="#c3bcb5" strokeWidth={1} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
       <Readout items={[
@@ -218,9 +218,9 @@ function SigmoidDemo() {
           <CartesianGrid strokeDasharray="3 3" stroke={GRID} />
           <XAxis dataKey="s" type="number" domain={[-6, 6]} tick={AXIS} />
           <YAxis domain={[0, 1]} tick={AXIS} />
-          <ReferenceLine y={0.5} stroke="#5d7470" strokeDasharray="4 4" />
-          <Line dataKey="p" dot={false} stroke="#59c19e" strokeWidth={2} isAnimationActive={false} />
-          <ReferenceDot x={s} y={p} r={6} fill={p >= 0.5 ? '#e0786c' : '#73b78a'} stroke="#0c1719" />
+          <ReferenceLine y={0.5} stroke="#6b6966" strokeDasharray="4 4" />
+          <Line dataKey="p" dot={false} stroke="#ff6b1a" strokeWidth={2} isAnimationActive={false} />
+          <ReferenceDot x={s} y={p} r={6} fill={p >= 0.5 ? '#e0786c' : '#9e968c'} stroke="#141311" />
         </LineChart>
       </ResponsiveContainer>
       <Readout items={[

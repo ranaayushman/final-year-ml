@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, prettyLabel, type SampleSummary, type StreamWindow } from '../lib/api'
 import { ProbabilityBars, WaveformChart } from './Charts'
 import { StatusBadge } from './ResultCard'
+import { IconActivity } from './Icons'
 
 const MAX_TIMELINE = 40
 
-/** Replays a demo signal through the API window by window (Server-Sent Events). */
-export function LiveMonitor({ sample }: { sample: SampleSummary }) {
+/** Replays a measured signal through the API window by window (Server-Sent Events). */
+export function LiveMonitor({ sample, startToken = 0 }: { sample: SampleSummary; startToken?: number }) {
   const [running, setRunning] = useState(false)
   const [interval, setIntervalS] = useState(0.5)
   const [windows, setWindows] = useState<StreamWindow[]>([])
@@ -15,13 +16,13 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
 
   const keep = sample.model === 'turbine' ? 20 : 6   // ~2-3 s of signal on screen
 
-  function stop() {
+  const stop = useCallback(() => {
     source.current?.close()
     source.current = null
     setRunning(false)
-  }
+  }, [])
 
-  function start() {
+  const start = useCallback(() => {
     stop()
     setWindows([])
     setError(null)
@@ -34,10 +35,18 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
     es.onerror = () => { setError('Stream interrupted (is the API running?)'); stop() }
     source.current = es
     setRunning(true)
-  }
+  }, [interval, sample.id, stop])
 
-  // stop when the sample changes or the component unmounts
-  useEffect(() => stop, [sample.id])
+  const startRef = useRef(start)
+  useEffect(() => { startRef.current = start }, [start])
+
+  useEffect(() => {
+    if (startToken <= 0) return
+    startRef.current()
+    return stop
+  }, [startToken, stop])
+
+  useEffect(() => stop, [sample.id, stop])
 
   const recent = windows.slice(-keep)
   const latest = windows.at(-1)
@@ -52,7 +61,7 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
         <button onClick={running ? stop : start}
                 className={`live-action ${running ? 'live-action-stop' : ''}`}>
           <span className={running ? 'live-action-square' : 'live-action-play'} aria-hidden="true" />
-          {running ? 'Stop replay' : 'Start replay'}
+          {running ? 'Stop simulation' : 'Start simulation'}
         </button>
         <label className="live-interval-label">
           Update interval
@@ -61,7 +70,7 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
             {[0.25, 0.5, 1].map((s) => <option key={s} value={s}>{s} s</option>)}
           </select>
         </label>
-        {running && <span className="live-stream-state"><span />STREAMING</span>}
+        {running && <span className="live-stream-state"><span />SIMULATING</span>}
       </div>
       {error && <p className="live-error">{error}</p>}
 
@@ -71,7 +80,7 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
             <StatusBadge status={latest.prediction.status} />
             <span className="live-latest-label">{prettyLabel(latest.prediction.label)}</span>
             <span className="live-latest-meta">
-              WINDOW {String(latest.index + 1).padStart(2, '0')} · {latest.t_start.toFixed(1)} S · {faults}/{windows.length} FLAGGED
+              LATEST RESULT · WINDOW {String(latest.index + 1).padStart(2, '0')} · {latest.t_start.toFixed(1)} S · {faults}/{windows.length} FAULT WINDOWS
             </span>
           </div>
 
@@ -100,10 +109,10 @@ export function LiveMonitor({ sample }: { sample: SampleSummary }) {
         </>
       ) : (
         <div className="live-empty">
-          <span className="live-empty-icon" aria-hidden="true">◉</span>
+          <span className="live-empty-icon"><IconActivity size={22} /></span>
           <div>
-            <strong>Replay is ready</strong>
-            <p>Stream <b>{sample.title}</b> through the model window by window, as a sensor feed.</p>
+            <strong>Simulation ready</strong>
+            <p>Run <b>{sample.title}</b> through the trained model one vibration window at a time.</p>
           </div>
         </div>
       )}

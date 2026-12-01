@@ -17,3 +17,7 @@
 # Local configuration and operating-system files
 **/.env
 **/.DS_Store
+
+# Local preview and test data
+/_to_delete/
+/test_csv/

@@ -45,6 +45,7 @@ export interface Prediction {
   windows_analysed: number
   cracked_blade?: number | null
   crack_location?: string | null
+  features?: Record<string, number> | null
 }
 
 export interface Analysis {

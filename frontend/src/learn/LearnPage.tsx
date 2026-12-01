@@ -2,6 +2,13 @@ import { useEffect, useMemo, useState } from 'react'
 import { ALL_TOPICS, BRANCHES, type Branch, type Topic } from './content'
 import { Demo } from './demos'
 import './learn.css'
+import { IconArrowLeft, IconArrowRight, IconStar } from '../components/Icons'
+
+const Stars = ({ n, of = 0 }: { n: number; of?: number }) => (
+  <span className="star-row">
+    {Array.from({ length: Math.max(n, of) }, (_, i) => <IconStar key={i} size={11} filled={i < n} />)}
+  </span>
+)
 
 const STORE_KEY = 'wt-learned-v1'
 
@@ -81,11 +88,14 @@ function MindMap({ branch, topic, learned, onBranch, onTopic }: {
             <rect x={TP.x} y={y} width={TP.w} height={TP.h} rx={7}
                   className={sel ? 'mm-box mm-box-sel' : ok ? 'mm-box mm-box-done' : 'mm-box'} />
             <text x={TP.x + 12} y={y + 23} className={sel ? 'mm-topic mm-topic-sel' : 'mm-topic'}>
-              {ok ? '✓ ' : ''}{t.title}
+              {t.title}
             </text>
-            <text x={TP.x + TP.w - 10} y={y + 23} textAnchor="end" className={sel ? 'mm-stars mm-stars-sel' : 'mm-stars'}>
-              {'★'.repeat(t.priority)}
-            </text>
+            <g className={sel ? 'mm-stars mm-stars-sel' : 'mm-stars'}>
+              {Array.from({ length: t.priority }, (_, i) => (
+                <polygon key={i} transform={`translate(${TP.x + TP.w - 20 - i * 13} ${y + 12}) scale(0.5)`}
+                         points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              ))}
+            </g>
           </g>
         )
       })}
@@ -103,7 +113,7 @@ function TopicPanel({ topic, branch, learned, toggle, go }: {
     <article className="topic">
       <div className="topic-meta">
         <span className="topic-chip">{branch.title}</span>
-        <span className="topic-stars">{'★'.repeat(topic.priority)}<i>{'★'.repeat(3 - topic.priority)}</i></span>
+        <span className="topic-stars"><Stars n={topic.priority} of={3} /></span>
         <span className="topic-meta-note">
           {topic.priority === 3 ? 'almost certainly asked' : topic.priority === 2 ? 'likely asked' : 'good to know'}
         </span>
@@ -133,7 +143,7 @@ function TopicPanel({ topic, branch, learned, toggle, go }: {
         {reveal
           ? <p className="topic-viva-a">{topic.viva.a}</p>
           : <button onClick={() => setReveal(true)} className="topic-reveal">
-              Answer it out loud first, then show the model answer →
+              Answer it out loud first, then show the model answer <IconArrowRight size={13} />
             </button>}
       </div>
 
@@ -143,8 +153,8 @@ function TopicPanel({ topic, branch, learned, toggle, go }: {
           I can explain this without notes
         </label>
         <div className="topic-nav">
-          <button onClick={() => go(-1)} className="learn-btn learn-btn-ghost">← Prev</button>
-          <button onClick={() => go(1)} className="learn-btn">Next →</button>
+          <button onClick={() => go(-1)} className="learn-btn learn-btn-ghost"><IconArrowLeft size={13} /> Prev</button>
+          <button onClick={() => go(1)} className="learn-btn">Next <IconArrowRight size={13} /></button>
         </div>
       </div>
     </article>
@@ -188,7 +198,7 @@ export function LearnPage() {
         <div className="learn-progress-body">
           <div className="learn-progress-row">
             <strong>Your progress</strong>
-            <span>{done}/{total} topics · ★★★ {mustDone}/{mustKnow.length}</span>
+            <span>{done}/{total} topics · <Stars n={3} /> {mustDone}/{mustKnow.length}</span>
           </div>
           <div className="learn-bar"><span style={{ width: `${(done / total) * 100}%` }} /></div>
         </div>
@@ -197,7 +207,7 @@ export function LearnPage() {
 
       <div className="learn-grid">
         <section className="learn-panel learn-map-panel">
-          <p className="learn-hint">Click a branch to open its topics, then click a topic. ★★★ = almost certainly asked in the viva.</p>
+          <p className="learn-hint">Click a branch to open its topics, then click a topic. <Stars n={3} /> = almost certainly asked in the viva.</p>
           <MindMap branch={branch} topic={topic} learned={learned}
                    onBranch={(b) => { setBranch(b); setTopic(b.topics[0]) }} onTopic={setTopic} />
         </section>

@@ -73,6 +73,9 @@ def predict(signal, fs: float, model: str = "turbine", models_dir: str = str(MOD
     w = _windows(x, b["window_length"])
     F = _features(w, fs)
     out = {"model": b["name"], "model_version": b["version"], "windows_analysed": int(len(w))}
+    # the extracted features (first channel, averaged over windows), shown in the dashboard
+    f0 = F[:, : len(FEATURE_NAMES)].mean(axis=0)
+    out["features"] = {n: float(v) for n, v in zip(FEATURE_NAMES, f0)}
 
     if b["name"] == "turbine":
         p_fault = _avg_proba(b["detector"], F)["fault"]

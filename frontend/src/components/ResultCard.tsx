@@ -1,5 +1,5 @@
 import { prettyLabel, type Prediction } from '../lib/api'
-import { ProbabilityBars } from './Charts'
+import { IconAlert, IconCheck } from './Icons'
 
 export function StatusBadge({ status }: { status: 'healthy' | 'fault' }) {
   const fault = status === 'fault'
@@ -11,61 +11,28 @@ export function StatusBadge({ status }: { status: 'healthy' | 'fault' }) {
   )
 }
 
-export function ResultCard({ p, latencyMs, trueLabel }: {
-  p: Prediction; latencyMs?: number; trueLabel?: string
-}) {
+/** The answer in one glance: big verdict, one plain sentence. */
+export function ResultCard({ p, trueLabel }: { p: Prediction; latencyMs?: number; trueLabel?: string }) {
   const fault = p.status === 'fault'
+  const chance = (p.fault_probability * 100).toFixed(0)
   const correct = trueLabel ? trueLabel === p.label : undefined
   return (
-    <div className="result-content">
-      <div className="result-status-row">
-        <StatusBadge status={p.status} />
-        {latencyMs !== undefined && (
-          <span className="result-runtime">{p.windows_analysed} windows · {latencyMs.toFixed(0)} ms</span>
+    <div className={`verdict ${fault ? 'verdict-fault' : 'verdict-healthy'}`}>
+      <div className="verdict-icon">{fault ? <IconAlert size={20} /> : <IconCheck size={20} />}</div>
+      <div className="verdict-text">
+        <strong>{fault ? 'Fault found' : 'Blade looks healthy'}</strong>
+        <p>
+          {fault
+            ? <>The model is <b>{chance}%</b> sure something is wrong. Most likely: <b>{prettyLabel(p.label)}</b>
+              {p.cracked_blade != null && <> on blade {p.cracked_blade}{p.crack_location ? ` (${p.crack_location})` : ''}</>}.</>
+            : <>Only a <b>{chance}%</b> chance of a fault. No action needed.</>}
+        </p>
+        {trueLabel && (
+          <span className={correct ? 'verdict-check verdict-check-ok' : 'verdict-check verdict-check-bad'}>
+            Real answer: {prettyLabel(trueLabel)} · {correct ? 'model was right' : 'model was wrong'}
+          </span>
         )}
       </div>
-
-      <div className="result-primary">
-        <Stat label="Fault probability" value={`${(p.fault_probability * 100).toFixed(1)}%`}
-              tone={fault ? 'bad' : 'good'} />
-        <div className="result-diagnosis">
-          <span className="result-stat-label">{p.model === 'turbine' ? 'MOST LIKELY CONDITION' : 'DIAGNOSIS'}</span>
-          <strong>{prettyLabel(p.label)}</strong>
-          {p.cracked_blade != null && <span className="diagnosis-detail">Blade {p.cracked_blade}{p.crack_location ? ` · ${p.crack_location}` : ''}</span>}
-        </div>
-      </div>
-
-      {trueLabel && (
-        <div className={`truth-note ${correct ? 'truth-note-correct' : 'truth-note-mismatch'}`}>
-          <span className="truth-note-label">REFERENCE LABEL</span>
-          <span>{prettyLabel(trueLabel)}</span>
-          <strong>{correct ? 'MATCH' : 'MISMATCH'}</strong>
-        </div>
-      )}
-
-      {p.diagnosis_reliability === 'low' && (
-        <div className="reliability-note">
-          <span className="reliability-mark">!</span>
-          <p>Fault detection is reliable on unseen wind speeds. Fault type is indicative only: validation accuracy is about 49% (chance: 20%).</p>
-        </div>
-      )}
-
-      <div>
-        <h3 className="probability-heading">CLASS PROBABILITIES</h3>
-        <ProbabilityBars probabilities={p.probabilities} highlight={p.label} />
-      </div>
-    </div>
-  )
-}
-
-function Stat({ label, value, tone }: { label: string; value: string; tone: 'good' | 'bad' }) {
-  return (
-    <div className="result-stat">
-      <span className="result-stat-label">{label}</span>
-      <strong className={tone === 'bad' ? 'result-stat-value result-stat-value-fault' : 'result-stat-value'}>
-        {value}
-      </strong>
-      <span className="result-stat-foot">STAGE 1 · BINARY CLASSIFIER</span>
     </div>
   )
 }

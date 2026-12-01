@@ -3,17 +3,17 @@ import {
 } from 'recharts'
 import { prettyLabel } from '../lib/api'
 
-export const CHANNEL_COLORS = ['#59c19e', '#e4aa59', '#9caddc']
-const AXIS = { fontSize: 11, fill: '#9aaca4' }
-const GRID_STROKE = '#82968b38'
+export const CHANNEL_COLORS = ['#ff6b1a', '#facc15', '#c4b5fd']
+const AXIS = { fontSize: 11, fill: '#a5a3a1' }
+const GRID_STROKE = '#8f8c8938'
 const TOOLTIP_CONTENT_STYLE = {
-  color: '#e1ebe5',
-  backgroundColor: '#1a2a2b',
-  border: '1px solid #3a4d49',
+  color: '#e7e6e5',
+  backgroundColor: '#252320',
+  border: '1px solid #464441',
   borderRadius: 5,
   fontSize: 11,
 }
-const TOOLTIP_LABEL_STYLE = { color: '#aab9b1', marginBottom: 3 }
+const TOOLTIP_LABEL_STYLE = { color: '#b3b2b0', marginBottom: 3 }
 
 function channelName(i: number, n: number) {
   return n === 1 ? 'Vibration' : `Blade ${i + 1}`
